@@ -1003,11 +1003,36 @@ footer, footer p, footer span {
       document.getElementById("mobile-menu").classList.add("hidden");
     }
 
+    // Suporte para deslizar com o dedo (swipe) no celular: Produtos e Banner
+    function habilitarSwipe(elementoId, onSwipeLeft, onSwipeRight) {
+      const el = document.getElementById(elementoId);
+      if (!el) return;
+      let startX = 0;
+
+      el.addEventListener("touchstart", (e) => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      el.addEventListener("touchend", (e) => {
+        const diff = startX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) onSwipeLeft();
+          else onSwipeRight();
+        }
+      }, { passive: true });
+    }
+
+    habilitarSwipe("products-grid", nextProductPage, prevProductPage);
+    habilitarSwipe("inicio", () => mudarSlide(1), () => mudarSlide(-1));
+
+
     // Inicialização ao carregar a página
     window.addEventListener("DOMContentLoaded", () => {
       renderProducts();
       saveAndRenderCart();
     });
+
+
   </script>
 
 
